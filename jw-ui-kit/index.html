@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jw-ui-kit</title>
+<meta name="description" content="Four custom elements for buttons, loading states, menus and calendars. They use Shadow DOM and work in plain HTML or inside a framework.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a data-page href="../">All projects</a><a data-page href="../jw-ui-kit/" aria-current="page">jw-ui-kit</a><a data-page href="../icon-flux/">icon-flux</a><a data-page href="../create-forge-app-stack/">create-forge-app-stack</a><a data-page href="../create-fullstack-forge/">create-fullstack-forge</a><a data-page href="../mern-mysql-crud-generator/">mern-mysql-crud-generator</a><a data-page href="../find-unused-code/">find-unused-code</a></nav>
+<header class="hero">
+<div class="intro"><h1>jw-ui-kit</h1><p>Four custom elements for buttons, loading states, menus and calendars. They use Shadow DOM and work in plain HTML or inside a framework.</p><div class="cmd"><code>npm install jw-ui-kit</code><button type="button">Copy</button></div><p><a href="https://www.npmjs.com/package/jw-ui-kit">View on npm</a></p></div>
+<div class="panel"><p class="num">759</p><p>downloads in the past year</p><div class="bars"><div><b>2</b><i style="height:1px"></i></div><div><b>6</b><i style="height:2px"></i></div><div><b>3</b><i style="height:1px"></i></div><div><b>429</b><i style="height:120px"></i></div><div><b>32</b><i style="height:9px"></i></div><div><b>50</b><i style="height:14px"></i></div><div><b>33</b><i style="height:9px"></i></div><div><b>28</b><i style="height:8px"></i></div><div><b>31</b><i style="height:9px"></i></div><div><b>16</b><i style="height:4px"></i></div><div><b>23</b><i style="height:6px"></i></div><div><b>106</b><i style="height:30px"></i></div></div><div class="mon"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><p>Downloads by month, 2026</p></div>
+</header>
+<main class="band"><div class="wrap cols">
+<div><h3>Package details</h3><dl><dt>Last 7 days</dt><dd>23 downloads</dd>
+<dt>Last 30 days</dt><dd>106 downloads</dd>
+<dt>Latest version</dt><dd>1.0.6</dd>
+<dt>First published</dt><dd>22 May 2025</dd>
+<dt>License</dt><dd>MIT, stated in the README</dd>
+<dt>Unpacked size</dt><dd>35.8 kB, 4 files</dd>
+<dt>Dependencies</dt><dd>react and react-dom 18, plus an earlier jw-ui-kit</dd>
+<dt>Releases on npm</dt><dd>1.0.6, 7 Apr 2026<br>1.0.5, 7 Apr 2026<br>1.0.4, 6 Apr 2026<br>1.0.2, 25 May 2025</dd></dl></div>
+<div>
+    <h3>Try the components</h3>
+    <div class="demo">
+      <div>
+        <section><small>jw-button</small><jw-button id="d-btn" label="Click me" bg-color="#e4002b" bg-hover-color="#a80020" border-radius="0"></jw-button></section>
+        <section><small>jw-loading</small><jw-loading></jw-loading></section>
+        <section><small>jw-burger-menu</small><jw-burger-menu id="d-menu" size="48px" active-color="#e4002b" style="display:inline-block"></jw-burger-menu></section>
+      </div>
+      <div><small>jw-calendar</small><jw-calendar id="d-cal" style="display:block"></jw-calendar></div>
+      <p id="said" role="status">Loading version 1.0.6 from unpkg. The demo needs an internet connection.</p>
+    </div>
+    <h3>Use it</h3>
+    <p>Importing the package registers all four elements, so you don't need to call <code>customElements.define</code>.</p>
+<pre><code>import 'jw-ui-kit';
+
+&lt;jw-button label="Save" bg-color="#007bff"&gt;&lt;/jw-button&gt;
+&lt;jw-loading&gt;&lt;/jw-loading&gt;
+&lt;jw-burger-menu size="48px"&gt;&lt;/jw-burger-menu&gt;
+&lt;jw-calendar&gt;&lt;/jw-calendar&gt;</code></pre>
+    <p>Without a bundler, load it from a CDN:</p>
+<pre><code>&lt;script type="module"
+  src="https://unpkg.com/jw-ui-kit@1.0.6/dist/index.es.js"&gt;&lt;/script&gt;</code></pre>
+    <h3>Component reference</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Element and class</th><th>Attributes</th><th>Events and methods</th></tr></thead>
+      <tbody>
+      <tr><td><code>jw-button</code><br>JwButton</td><td>label, bg-color, color, padding, border-radius, bg-hover-color</td><td>Event: jwbtn-click</td></tr>
+      <tr><td><code>jw-loading</code><br>JwLoading</td><td>None</td><td>None</td></tr>
+      <tr><td><code>jw-burger-menu</code><br>JwAnimatedBox</td><td>size, color, bg-color, hover-color, active-color, duration, border-radius, thickness, line-spacing, disabled</td><td>Event: change<br>Methods: toggle(), check(), uncheck(), onChange(fn)<br>Properties: checked, disabled</td></tr>
+      <tr><td><code>jw-calendar</code><br>CustomCalendar</td><td>None. Has previous, next, today, clear and theme controls</td><td>Events: date-selected, day-click<br>Method: setEvents([{ date, title }])</td></tr>
+      </tbody></table></div>
+    <p>Listed browser support: Chrome 67, Firefox 63, Safari 12.1 and Edge 79, or later. Version 1.0.6 doesn't include TypeScript declaration files.</p>
+
+</div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p><a href="https://www.npmjs.com/~abhi024">See abhi024 on npm</a></p>
+<p>Details come from the npm registry, the VS Code Marketplace and the published files, checked on 30 December 2026. Yearly npm downloads cover 29 December 2025 to 28 December 2026 and include automated downloads such as mirrors.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+<script>
+{
+const say=t=>document.getElementById('said').textContent=t,$=i=>document.getElementById(i);
+$('d-btn').addEventListener('jwbtn-click',()=>say('jw-button sent jwbtn-click'));
+$('d-menu').addEventListener('change',e=>{if(e.detail)say('jw-burger-menu sent change, checked: '+e.detail.checked)});
+$('d-cal').addEventListener('date-selected',e=>say('jw-calendar sent date-selected: '+e.detail.date.toDateString()));
+import('https://unpkg.com/jw-ui-kit@1.0.6/dist/index.es.js').then(()=>say('Click a component to see the event it sends.'),()=>say('The live demo could not load. Check your connection and reload the page.'));
+}
+</script>
+</body>
+</html>

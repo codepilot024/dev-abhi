@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find-unused-code</title>
+<meta name="description" content="Scans a JavaScript or TypeScript project for unused imports, variables and functions, plus commented-out code, console statements and open TODOs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a data-page href="../">All projects</a><a data-page href="../jw-ui-kit/">jw-ui-kit</a><a data-page href="../icon-flux/">icon-flux</a><a data-page href="../create-forge-app-stack/">create-forge-app-stack</a><a data-page href="../create-fullstack-forge/">create-fullstack-forge</a><a data-page href="../mern-mysql-crud-generator/">mern-mysql-crud-generator</a><a data-page href="../find-unused-code/" aria-current="page">find-unused-code</a></nav>
+<header class="hero">
+<div class="intro"><h1>find-unused-code</h1><p>Scans a JavaScript or TypeScript project for unused imports, variables and functions, plus commented-out code, console statements and open TODOs.</p><div class="cmd"><code>code --install-extension AbhishekJhatwal.find-unused-code</code><button type="button">Copy</button></div><p><a href="https://marketplace.visualstudio.com/items?itemName=AbhishekJhatwal.find-unused-code">View on the Marketplace</a></p></div>
+<div class="panel"><p class="num">11</p><p>installs from the VS Code Marketplace</p><pre>Unused Import (1):
+  src/app.js:1
+  'useEffect' is imported from 'react'
+  but NEVER used
+
+Unused Variable (1):
+  src/app.js:5
+  Variable 'limit' is declared
+  but NEVER used
+
+TOTAL: 8 dead code issues found</pre><p>Shortened output from a scan of a small sample file</p></div>
+</header>
+<main class="band"><div class="wrap cols">
+<div><h3>Extension details</h3><dl><dt>Downloads</dt><dd>237</dd>
+<dt>Version</dt><dd>0.0.1</dd>
+<dt>Published</dt><dd>16 Apr 2026</dd>
+<dt>Publisher</dt><dd>Abhishek Jhatwal</dd>
+<dt>VS Code</dt><dd>1.116 or later</dd>
+<dt>Category</dt><dd>Other</dd></dl></div>
+<div>
+<h3>Scan a project</h3>
+<ol><li>Open your project folder in VS Code.</li><li>Open the Command Palette with <kbd>Ctrl+Shift+P</kbd>, or <kbd>Cmd+Shift+P</kbd> on a Mac.</li><li>Run <strong>Dead Code: Find Dead Code: Scan</strong>.</li><li>Read the results in the Output panel, under Dead Code Scanner.</li></ol>
+<p>Choose <strong>Export Report</strong> in the notification to save the results as JSON.</p>
+<h3>What it finds</h3>
+<div class="tbl"><table><tbody>
+<tr><th>Unused imports</th><td>Named imports, such as <code>import { useEffect } from 'react'</code></td></tr>
+<tr><th>Unused variables</th><td>const, let and var names that appear only once in the file</td></tr>
+<tr><th>Unused functions</th><td>Functions that are never called in the same file</td></tr>
+<tr><th>Commented code</th><td>Imports, Express routes, and calls that mention validation, auth, uploads or middleware</td></tr>
+<tr><th>Console statements</th><td>log, error, warn, info and debug</td></tr>
+<tr><th>Pending tasks</th><td>Lines that contain TODO or FIXME</td></tr></tbody></table></div>
+<h3>What it scans</h3>
+<p>It reads .js, .jsx, .ts and .tsx files in the first open workspace folder. It skips node_modules, .git, dist, out, build, coverage and .vscode-test.</p>
+<h3>Check results before you delete anything</h3>
+<p>The scanner looks at one file at a time. A function that is exported and used elsewhere, including a React component, can be reported as unused. Default imports, such as <code>import axios from 'axios'</code>, aren't checked. It only reports issues and never changes your files.</p>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p><a href="https://www.npmjs.com/~abhi024">See abhi024 on npm</a></p>
+<p>Details come from the npm registry, the VS Code Marketplace and the published files, checked on 30 December 2026. Yearly npm downloads cover 29 December 2025 to 28 December 2026 and include automated downloads such as mirrors.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

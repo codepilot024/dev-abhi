@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERN MySQL CRUD Generator</title>
+<meta name="description" content="Generates a working Express and MySQL REST API from two answers: a project name and a database name. It creates the back end only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a data-page href="../">All projects</a><a data-page href="../jw-ui-kit/">jw-ui-kit</a><a data-page href="../icon-flux/">icon-flux</a><a data-page href="../create-forge-app-stack/">create-forge-app-stack</a><a data-page href="../create-fullstack-forge/">create-fullstack-forge</a><a data-page href="../mern-mysql-crud-generator/" aria-current="page">mern-mysql-crud-generator</a><a data-page href="../find-unused-code/">find-unused-code</a></nav>
+<header class="hero">
+<div class="intro"><h1>MERN MySQL CRUD Generator</h1><p>Generates a working Express and MySQL REST API from two answers: a project name and a database name. It creates the back end only.</p><div class="cmd"><code>code --install-extension abhishek-crud-generator.mern-mysql-crud-generator</code><button type="button">Copy</button></div><p><a href="https://marketplace.visualstudio.com/items?itemName=abhishek-crud-generator.mern-mysql-crud-generator">View on the Marketplace</a></p></div>
+<div class="panel"><p class="num">111</p><p>installs from the VS Code Marketplace</p><pre>demo-api/
+├── server.js
+├── setup-db.js
+├── init.sql
+├── package.json
+├── .env
+├── .gitignore
+├── README.md
+└── src/
+    ├── config/db.js
+    ├── controllers/userController.js
+    ├── models/User.js
+    └── routes/userRoutes.js</pre><p>Files created for a project named demo-api</p></div>
+</header>
+<main class="band"><div class="wrap cols">
+<div><h3>Extension details</h3><dl><dt>Downloads</dt><dd>249</dd>
+<dt>Version</dt><dd>1.0.0</dd>
+<dt>Published</dt><dd>14 Apr 2026</dd>
+<dt>Publisher</dt><dd>Abhishek CRUD Tools</dd>
+<dt>License</dt><dd>MIT, stated in the README</dd>
+<dt>VS Code</dt><dd>1.85 or later</dd>
+<dt>Also needs</dt><dd>Node.js 14 and MySQL 5.7, or later</dd>
+<dt>Category</dt><dd>Other</dd></dl></div>
+<div>
+<h3>Generate an API</h3>
+<ol><li>Open a folder in VS Code.</li><li>Right-click any folder in the Explorer and choose <strong>Generate MySQL CRUD API</strong>. You can also run it from the Command Palette.</li><li>Enter a project name, using lowercase letters, numbers and hyphens.</li><li>Enter a database name.</li></ol>
+<p>The project is created in the top-level folder you have open, whichever folder you right-clicked. The extension then runs <code>npm install</code> for you.</p>
+<h3>Start the server</h3>
+<p>Put your MySQL user name and password in <code>.env</code>, then run:</p>
+<pre><code>cd demo-api
+npm run setup   # creates the database, table and sample rows
+npm run dev     # http://localhost:5000</code></pre>
+<h3>API routes</h3>
+<div class="tbl"><table><thead><tr><th>Route</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>GET /api/users</code></td><td>Lists users, newest first</td></tr><tr><td><code>GET /api/users/:id</code></td><td>Gets one user</td></tr><tr><td><code>POST /api/users</code></td><td>Creates a user</td></tr><tr><td><code>PUT /api/users/:id</code></td><td>Updates a user</td></tr><tr><td><code>DELETE /api/users/:id</code></td><td>Deletes a user</td></tr></tbody></table></div>
+<pre><code>curl -X POST http://localhost:5000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Alice","email":"alice@example.com","age":28}'</code></pre>
+<p>Send name, email and age every time you create or update a user. Leaving one out causes an error.</p>
+<h3>The users table</h3>
+<div class="tbl"><table><tbody><tr><th>id</th><td>Integer, primary key, auto-increment</td></tr><tr><th>name</th><td>Up to 100 characters, required</td></tr><tr><th>email</th><td>Up to 100 characters, required, unique</td></tr><tr><th>age</th><td>Integer</td></tr><tr><th>created_at, updated_at</th><td>Timestamps, set automatically</td></tr></tbody></table></div>
+<h3>Built with</h3><p>Express 4, mysql2, cors, dotenv and nodemon. The API has no login or access control, so add your own before you deploy it.</p>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p><a href="https://www.npmjs.com/~abhi024">See abhi024 on npm</a></p>
+<p>Details come from the npm registry, the VS Code Marketplace and the published files, checked on 30 December 2026. Yearly npm downloads cover 29 December 2025 to 28 December 2026 and include automated downloads such as mirrors.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

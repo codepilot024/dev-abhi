@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>create-forge-app-stack</title>
+<meta name="description" content="Creates a pnpm and Turborepo workspace with an Express API and a React front end. Choose this one if you want both apps to start with a single command.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Pages"><a data-page href="../">All projects</a><a data-page href="../jw-ui-kit/">jw-ui-kit</a><a data-page href="../icon-flux/">icon-flux</a><a data-page href="../create-forge-app-stack/" aria-current="page">create-forge-app-stack</a><a data-page href="../create-fullstack-forge/">create-fullstack-forge</a><a data-page href="../mern-mysql-crud-generator/">mern-mysql-crud-generator</a><a data-page href="../find-unused-code/">find-unused-code</a></nav>
+<header class="hero">
+<div class="intro"><h1>create-forge-app-stack</h1><p>Creates a pnpm and Turborepo workspace with an Express API and a React front end. Choose this one if you want both apps to start with a single command.</p><div class="cmd"><code>npx create-forge-app-stack my-project</code><button type="button">Copy</button></div><p><a href="https://www.npmjs.com/package/create-forge-app-stack">View on npm</a></p></div>
+<div class="panel"><p class="num">273</p><p>downloads in the past year</p><div class="bars"><div><b>0</b><i style="height:0px"></i></div><div><b>0</b><i style="height:0px"></i></div><div><b>0</b><i style="height:0px"></i></div><div><b>130</b><i style="height:120px"></i></div><div><b>15</b><i style="height:14px"></i></div><div><b>23</b><i style="height:21px"></i></div><div><b>23</b><i style="height:21px"></i></div><div><b>12</b><i style="height:11px"></i></div><div><b>14</b><i style="height:13px"></i></div><div><b>6</b><i style="height:6px"></i></div><div><b>12</b><i style="height:11px"></i></div><div><b>38</b><i style="height:35px"></i></div></div><div class="mon"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div><p>Downloads by month, 2026</p></div>
+</header>
+<main class="band"><div class="wrap cols">
+<div><h3>Package details</h3><dl><dt>Last 7 days</dt><dd>7 downloads</dd>
+<dt>Last 30 days</dt><dd>38 downloads</dd>
+<dt>Latest version</dt><dd>1.1.9</dd>
+<dt>First published</dt><dd>10 Apr 2026</dd>
+<dt>License</dt><dd>MIT</dd>
+<dt>Unpacked size</dt><dd>4.0 MB, 74 files</dd>
+<dt>Dependencies</dt><dd>chalk 5, fs-extra 11</dd>
+<dt>Node.js</dt><dd>16 or later</dd>
+<dt>Releases on npm</dt><dd>1.1.9, 10 Apr 2026</dd></dl></div>
+<div>
+    <div class="two"><div><h3>What you get</h3>
+<pre><code>my-project/
+├── apps/
+│   ├── backend/
+│   └── frontend/
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+├── docker-compose.yml
+├── .gitignore
+└── README.md</code></pre></div>
+    <div><h3>Start it</h3>
+<pre><code>cd my-project
+pnpm install
+# start MySQL, then edit
+# apps/backend/.env
+pnpm dev</code></pre></div></div>
+    <p>The web app runs on port 5173 and the API on port 5000. The generated <code>docker-compose.yml</code> needs editing first: it starts PostgreSQL, while the API uses MySQL, and it expects a front-end Dockerfile that isn't included.</p>
+
+    <h3>Stack in the generated app</h3>
+    <div class="tbl"><table><tbody>
+      <tr><th>Front end</th><td>React 18, Vite 4, Redux Toolkit, React Router 6, Tailwind CSS 4, Axios, Formik, Yup, React Hot Toast</td></tr>
+      <tr><th>Back end</th><td>Express 4, MySQL through mysql2, JSON Web Tokens, bcryptjs, express-validator</td></tr>
+      <tr><th>Protection</th><td>Helmet, CORS and a rate limit of 100 requests per 15 minutes in the supplied .env</td></tr>
+      <tr><th>Tooling</th><td>nodemon, Babel, ESLint, Jest</td></tr>
+      <tr><th>Tables</th><td>users, sessions and activity_logs, created when the API starts</td></tr>
+    </tbody></table></div>
+    <h3>API routes</h3>
+    <div class="tbl"><table><thead><tr><th>Route</th><th>Access</th></tr></thead><tbody><tr><td><code>POST /api/auth/register</code></td><td>Public</td></tr>
+<tr><td><code>POST /api/auth/login</code></td><td>Public</td></tr>
+<tr><td><code>POST /api/auth/refresh-token</code></td><td>Public</td></tr>
+<tr><td><code>POST /api/auth/logout</code></td><td>Signed in</td></tr>
+<tr><td><code>GET /api/auth/me</code></td><td>Signed in</td></tr>
+<tr><td><code>PUT /api/auth/profile</code></td><td>Signed in</td></tr>
+<tr><td><code>PUT /api/auth/change-password</code></td><td>Signed in</td></tr>
+<tr><td><code>GET /api/users</code></td><td>Admin</td></tr>
+<tr><td><code>GET /api/users/stats</code></td><td>Admin</td></tr>
+<tr><td><code>GET, PUT, DELETE /api/users/:id</code></td><td>Admin</td></tr>
+<tr><td><code>GET /health</code></td><td>Public</td></tr></tbody></table></div>
+    <h3>Settings in the backend .env</h3>
+    <p>Change <code>DB_PASSWORD</code> and <code>JWT_SECRET</code> before you deploy, because the supplied values are placeholders. The others are <code>PORT</code>, <code>NODE_ENV</code>, <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>JWT_EXPIRES_IN</code>, <code>CORS_ORIGIN</code>, <code>RATE_LIMIT_WINDOW_MS</code> and <code>RATE_LIMIT_MAX_REQUESTS</code>.</p>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p><a href="https://www.npmjs.com/~abhi024">See abhi024 on npm</a></p>
+<p>Details come from the npm registry, the VS Code Marketplace and the published files, checked on 30 December 2026. Yearly npm downloads cover 29 December 2025 to 28 December 2026 and include automated downloads such as mirrors.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
